@@ -1,0 +1,65 @@
+# Gesture-Controlled Robot Arm Configuration
+# Physical AI Course Module
+# ==========================================
+
+# Camera Settings
+camera:
+  index: 0                    # Camera device index
+  width: 640                  # Frame width
+  height: 480                 # Frame height
+  flip_horizontal: true       # Mirror the image for intuitive control
+
+# MediaPipe Hand Detection Settings
+detection:
+  min_detection_confidence: 0.7   # Confidence threshold for detection (0.0-1.0)
+  min_tracking_confidence: 0.5    # Confidence threshold for tracking (0.0-1.0)
+  max_num_hands: 1                # Maximum hands to detect
+
+# Gesture Confirmation Settings
+gestures:
+  confirmation_time: 1.5          # Seconds to hold gesture before triggering
+  cooldown_time: 2.0              # Seconds between consecutive actions
+
+# Robot Settings (matches your myCobot Pi setup)
+robot:
+  ip: "10.10.21.240"              # IP address of myCobot Pi server
+  port: 9000                      # Server port
+  default_speed: 50               # Default movement speed (1-100)
+
+# Movement Parameters
+movement:
+  step_size: 30                   # Distance for relative movements (degrees)
+  max_speed: 80                   # Maximum allowed speed
+  min_speed: 10                   # Minimum allowed speed
+
+# Gesture-to-Action Mapping
+# You can customize which gestures trigger which actions
+# Available actions: stop, move_up, move_down, move_forward,
+#                    gripper_open, gripper_close, wave, go_home, go_ready
+action_mapping:
+  open_palm: stop
+  fist: gripper_close
+  thumbs_up: move_up
+  thumbs_down: move_down
+  peace: wave
+  pointing: move_forward
+  pinch: gripper_open
+  three_fingers: go_home
+
+# LED Feedback Colors (RGB)
+led_colors:
+  ready: [0, 255, 0]              # Green - ready state
+  processing: [0, 0, 255]         # Blue - processing gesture
+  waiting: [255, 255, 0]          # Yellow - waiting for confirmation
+  error: [255, 0, 0]              # Red - error/stop
+
+# Safety Settings
+safety:
+  enable_workspace_limits: true
+  emergency_stop_gesture: open_palm
+
+# Logging
+logging:
+  level: INFO                     # DEBUG, INFO, WARNING, ERROR
+  save_to_file: false
+  log_file: "gesture_robot.log"
